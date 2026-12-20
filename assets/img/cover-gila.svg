@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1">
+    <stop offset="0" stop-color="#0c1f19"/>
+    <stop offset="0.55" stop-color="#08130f"/>
+    <stop offset="1" stop-color="#050b09"/>
+  </linearGradient>
+  <radialGradient id="glowA" cx="22%" cy="18%" r="72%">
+    <stop offset="0" stop-color="#d94a4a" stop-opacity="0.40"/>
+    <stop offset="0.55" stop-color="#d94a4a" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#d94a4a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="glowB" cx="86%" cy="88%" r="66%">
+    <stop offset="0" stop-color="#0f1d18" stop-opacity="0.32"/>
+    <stop offset="1" stop-color="#0f1d18" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.09"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="fade" x1="0" y1="0.4" x2="0" y2="1">
+    <stop offset="0" stop-color="#050b09" stop-opacity="0"/>
+    <stop offset="1" stop-color="#050b09" stop-opacity="0.92"/>
+  </linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#glowA)"/>
+<rect width="1200" height="675" fill="url(#glowB)"/>
+
+<g stroke="#34d07d" stroke-opacity="0.15" fill="none" stroke-width="3" transform="translate(600 337) rotate(-8) translate(-600 -337)">
+  <rect x="120" y="60" width="960" height="555" rx="6"/>
+  <line x1="600" y1="60" x2="600" y2="615"/>
+  <circle cx="600" cy="337" r="112"/>
+  <circle cx="600" cy="337" r="5" fill="#34d07d" fill-opacity="0.4" stroke="none"/>
+  <rect x="120" y="196" width="150" height="282"/>
+  <rect x="930" y="196" width="150" height="282"/>
+  <rect x="120" y="268" width="58" height="138"/>
+  <rect x="1022" y="268" width="58" height="138"/>
+</g>
+
+<g opacity="0.9">
+  <polygon points="0,0 520,0 190,675 0,675" fill="url(#beam)"/>
+  <polygon points="640,0 860,0 610,675 430,675" fill="url(#beam)" opacity="0.5"/>
+</g>
+
+<g filter="url(#soft)" opacity="0.5">
+  <circle cx="215" cy="150" r="86" fill="#d94a4a" opacity="0.5"/>
+  <circle cx="1010" cy="560" r="110" fill="#0f1d18" opacity="0.35"/>
+</g>
+
+<g transform="translate(1012 168)" opacity="0.42">
+  <circle r="52" fill="none" stroke="#e8fff5" stroke-opacity="0.5" stroke-width="3"/>
+  <path d="M0 -52 L14 -19 L48 -16 L25 7 L32 41 L0 23 L-32 41 L-25 7 L-48 -16 L-14 -19 Z" fill="#e8fff5" fill-opacity="0.10" stroke="#e8fff5" stroke-opacity="0.45" stroke-width="2.5"/>
+  <circle r="52" fill="none" stroke="#34d07d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 10"/>
+</g>
+
+
+<g transform="translate(238 478)">
+  <circle r="84" fill="#0b1a15" stroke="#34d07d" stroke-opacity="0.35" stroke-width="2"/>
+  <circle r="68" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  <text x="0" y="20" text-anchor="middle" font-family="Noto Kufi Arabic, sans-serif" font-size="48" font-weight="800" fill="#eafff6" fill-opacity="0.92">إصابة</text>
+</g>
+
+
+<rect y="380" width="1200" height="295" fill="url(#fade)"/>
+
+<g transform="translate(368 116)">
+  <line x1="0" y1="-42" x2="-70" y2="-42" stroke="#34d07d" stroke-opacity="0.6" stroke-width="3"/>
+  <text x="0" y="0" text-anchor="start" font-family="Noto Kufi Arabic, sans-serif" font-size="26" font-weight="700" fill="#34d07d" fill-opacity="0.95" direction="rtl">سان سيرو · ميلانو</text>
+  <text x="0" y="38" text-anchor="start" font-family="Noto Kufi Arabic, sans-serif" font-size="19" font-weight="500" fill="#bfe8d6" fill-opacity="0.55" direction="rtl">19 ديسمبر 2026</text>
+</g>
+</svg>
