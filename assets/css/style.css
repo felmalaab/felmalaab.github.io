@@ -1419,7 +1419,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .live-item {
   flex: 0 0 auto;
-  min-width: 208px;
+  min-width: 240px;
   display: grid;
   gap: 7px;
   padding: 10px 12px;
