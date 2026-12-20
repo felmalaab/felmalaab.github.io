@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="ملعب كرة قدم">
+  <defs>
+    <linearGradient id="field" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#153b2d"/><stop offset="1" stop-color="#07130f"/></linearGradient>
+    <radialGradient id="light" cx=".17" cy=".08" r=".85"><stop stop-color="#34d07d" stop-opacity=".42"/><stop offset="1" stop-color="#34d07d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#field)" d="M0 0h1200v675H0z"/>
+  <path fill="url(#light)" d="M0 0h1200v675H0z"/>
+  <g stroke="#a7eac9" stroke-opacity=".32" fill="none" stroke-width="3" transform="rotate(-11 600 340)">
+    <rect x="97" y="104" width="1006" height="467" rx="6"/><path d="M600 104v467M97 211h184v254H97m1006-254H919v254h184M97 282h70v112H97m1006-112h-70v112h70"/><circle cx="600" cy="338" r="83"/>
+  </g>
+  <g fill="none" stroke="#7ee7ad" stroke-width="7" transform="translate(600 338)">
+    <circle r="104" fill="#102e23" stroke-opacity=".92"/>
+    <path d="m0-35 33 24-13 39h-40l-13-39zM0-35v-35m33 59 32-11m-45 50 20 29m-60-29-20 29m7-68-32-11M0-70l44-22m21 70 38-14M40 57l12 32m-92-32-12 32m-13-111-38-14M0-70l-44-22"/>
+  </g>
+</svg>

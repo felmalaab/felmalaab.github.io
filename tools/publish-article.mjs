@@ -33,7 +33,7 @@ function parse(path) {
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(date) || !Number.isFinite(Date.parse(date)) || Date.parse(date) > Date.now() + 300000) fail('Use a valid, non-future ISO timestamp with seconds and timezone');
   if (!Array.isArray(d.paragraphs) || d.paragraphs.length < 2 || d.paragraphs.length > 12) fail('Supply 2–12 plain-text paragraphs');
   if (!Array.isArray(d.sources) || !d.sources.length || d.sources.length > 5) fail('Supply 1–5 verified sources');
-  const cover = d.cover === undefined ? 'assets/img/cover-league.svg' : text(d.cover, 'cover', 180);
+  const cover = d.cover === undefined ? 'assets/img/cover-news.svg' : text(d.cover, 'cover', 180);
   if (!/^assets\/img\/[a-z0-9][a-z0-9-]*\.(?:svg|webp|png|jpe?g)$/.test(cover)) fail('Cover must be an existing, rights-cleared site asset inside assets/img');
   return { key, file: `news-${key}.html`, title: text(d.title, 'title', 165), category: text(d.category, 'category', 90), summary: text(d.summary, 'summary', 400), publishedAt: date, paragraphs: d.paragraphs.map(p => text(p, 'paragraph', 1500)), sources: d.sources.map(source), cover, coverAlt: text(d.coverAlt ?? 'غلاف توضيحي للخبر', 'coverAlt', 180) };
 }
