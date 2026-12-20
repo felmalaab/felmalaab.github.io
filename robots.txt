@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://felmalaab.github.io/sitemap.xml
