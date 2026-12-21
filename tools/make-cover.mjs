@@ -80,7 +80,8 @@ export function html(a, w, h, photoFile) {
   .bot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:2px solid rgba(52,208,125,.35);padding-top:${portrait ? 18 : 13}px;flex:0 0 auto}
   .date{color:#a9f3cd;font-size:${portrait ? 23 : 18}px;font-weight:700}
   .dom{color:#6f857b;font-size:${portrait ? 19 : 15}px;font-weight:700;direction:ltr}
-  .credit{position:absolute;z-index:4;${portrait ? 'left:62px;top:59%' : 'left:14px;bottom:9px'};color:#6f857b;font-size:12px;direction:ltr;opacity:.85}
+  .credit{position:absolute;z-index:5;${portrait ? 'left:56px;top:59.5%' : 'left:14px;bottom:10px'};color:#cfe4d9;font-size:${portrait ? 17 : 13}px;direction:ltr;line-height:1.35;
+    background:rgba(2,10,7,.6);padding:4px 9px;border-radius:6px;max-width:${portrait ? '74%' : '44%'};white-space:normal;overflow:hidden}
 </style></head><body><div class="card">
   <div class="pitch"><svg viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" stroke="#a7eac9" stroke-width="2"><rect x="60" y="30" width="1080" height="360" rx="6"/><line x1="600" y1="30" x2="600" y2="390"/><circle cx="600" cy="210" r="80"/><rect x="60" y="120" width="150" height="180"/><rect x="990" y="120" width="150" height="180"/></svg></div>
   ${hasPhoto ? `<div class="glow"></div><div class="photo ${a.photoStyle || (a.photoKind === 'crest' ? 'crest' : 'cutout')}"><img src="${photoUrl}"></div>${(a.photoStyle === 'fill') ? '' : '<div class="fade"></div>'}` : ''}

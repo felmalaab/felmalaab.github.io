@@ -70,7 +70,7 @@ function article(template, d) {
         <p class="article-lead">${esc(d.summary)}</p>
         <div class="meta"><span>تحرير «في الملعب»</span><span class="sep"></span><time datetime="${esc(d.publishedAt)}">${esc(displayDate(d.publishedAt))} بتوقيت القاهرة</time></div>
       </header>
-      <figure class="article-cover"><img src="${d.cover}" alt="${esc(d.coverAlt)}" width="1200" height="675"></figure>
+      <figure class="article-cover"><img src="${d.cover}" alt="${esc(d.coverAlt)}" width="1200" height="675">${d.coverCredit ? `<figcaption style="font-size:12px;color:#7f9489;direction:ltr;text-align:left;margin-top:6px">Photo: <a href="${esc(d.coverCreditUrl)}" rel="noopener noreferrer nofollow" style="color:inherit;text-decoration:underline">${esc(d.coverCreditAuthor)}</a> · ${esc(d.coverLicense)} · Wikimedia Commons</figcaption>` : ''}</figure>
       <div class="article-layout"><div class="article-body">
         ${d.paragraphs.map(p => `<p>${esc(p)}</p>`).join('\n        ')}
         <p class="source-note"><strong>المصادر:</strong> ${d.sources.map(s => `<a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.name)}</a>`).join('، ')}</p>
@@ -133,8 +133,14 @@ async function publish(d, check) {
       }
       makeCover({
         title: d.title, category: d.category, match: d.match, date: d.publishedAt,
-        photo: photo ? photo.file : null, photoKind: photo ? photo.kind : null, credit: photo ? photo.credit : null
+        photo: photo ? photo.file : null, photoKind: photo ? photo.kind : null, photoStyle: photo ? photo.style : null, credit: photo ? photo.credit : null
       }, join(dir, d.cover), { orientation: d.orientation });
+      if (photo && photo.credit) {
+        d.coverCredit = photo.credit;
+        d.coverCreditUrl = photo.sourceUrl || '';
+        d.coverCreditAuthor = photo.author || 'Wikimedia Commons';
+        d.coverLicense = photo.license || '';
+      }
     }
     if (!existsSync(join(dir,d.cover)) || !statSync(join(dir,d.cover)).isFile()) fail('Cover not found in production repository');
     const template = read('news-gila.html');
