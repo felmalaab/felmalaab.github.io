@@ -83,6 +83,7 @@ function article(template, d) {
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(d.title)} | في الملعب</title>`)
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(d.summary)}">`)
     .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${site}${d.file}">`)
+    .replace(/<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?/g, '')
     .replace('</head>', () => {
       const img = site + d.cover;
       const w = d.orientation === 'portrait' ? 1080 : 1200;
