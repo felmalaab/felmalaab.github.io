@@ -1,0 +1,1110 @@
+{
+  "store": {
+    "name": "أبو تميم",
+    "tagline": "سوبر ماركت · توصيل لحد البيت",
+    "whatsapp": "201007047916",
+    "currency": "ج.م"
+  },
+  "categories": [
+    {
+      "id": "dairy",
+      "name": "ألبان",
+      "icon": "🥛",
+      "img": "images/cat-dairy.jpg",
+      "subs": [
+        {
+          "id": "milk",
+          "name": "لبن",
+          "icon": "🥛",
+          "img": "images/sub-milk.jpg"
+        },
+        {
+          "id": "cheese",
+          "name": "جبن",
+          "icon": "🧀",
+          "img": "images/sub-cheese.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cleaning",
+      "name": "منظفات",
+      "icon": "🧼",
+      "img": "images/cat-cleaning.jpg",
+      "subs": [
+        {
+          "id": "powder",
+          "name": "مسحوق",
+          "icon": "🧴",
+          "img": "images/sub-powder.jpg"
+        },
+        {
+          "id": "soap",
+          "name": "صابون",
+          "icon": "🧼",
+          "img": "images/sub-soap.jpg"
+        },
+        {
+          "id": "tissues",
+          "name": "مناديل",
+          "icon": "🧻",
+          "img": "images/sub-tissues.jpg"
+        },
+        {
+          "id": "shampoo",
+          "name": "شامبو",
+          "icon": "🧴",
+          "img": "images/sub-shampoo.jpg"
+        },
+        {
+          "id": "pampers",
+          "name": "بامبرز",
+          "icon": "👶",
+          "img": "images/sub-pampers.jpg"
+        }
+      ]
+    },
+    {
+      "id": "baqala",
+      "name": "بقالة",
+      "icon": "🛍️",
+      "img": "images/cat-baqala.jpg",
+      "subs": [
+        {
+          "id": "tuna",
+          "name": "تونة",
+          "icon": "🐟",
+          "img": "images/sub-tuna.jpg"
+        },
+        {
+          "id": "sauce",
+          "name": "صلصة",
+          "icon": "🍅",
+          "img": "images/sub-sauce.jpg"
+        },
+        {
+          "id": "pasta",
+          "name": "مكرونة",
+          "icon": "🍝",
+          "img": "images/sub-pasta.jpg"
+        },
+        {
+          "id": "chicken",
+          "name": "دجاج",
+          "icon": "🍗",
+          "img": "images/sub-chicken.jpg"
+        },
+        {
+          "id": "sugar",
+          "name": "سكر",
+          "icon": "🧂",
+          "img": "images/sub-sugar.jpg"
+        },
+        {
+          "id": "salt",
+          "name": "ملح",
+          "icon": "🧂",
+          "img": "images/sub-salt.jpg"
+        },
+        {
+          "id": "oil",
+          "name": "زيت",
+          "icon": "🫗",
+          "img": "images/sub-oil.jpg"
+        },
+        {
+          "id": "flour",
+          "name": "دقيق",
+          "icon": "🌾",
+          "img": "images/sub-flour.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sweets",
+      "name": "حلويات",
+      "icon": "🍬",
+      "img": "images/cat-sweets2.jpg",
+      "subs": [
+        {
+          "id": "cake",
+          "name": "كيكة",
+          "icon": "🍰",
+          "img": "images/sub-cake.jpg"
+        },
+        {
+          "id": "gum",
+          "name": "لبان",
+          "icon": "🍬",
+          "img": "images/sub-gum.jpg"
+        },
+        {
+          "id": "biscuits",
+          "name": "بسكويت",
+          "icon": "🍪",
+          "img": "images/sub-biscuits.jpg"
+        }
+      ]
+    },
+    {
+      "id": "chips",
+      "name": "شيبسي وكراتيه",
+      "icon": "🍟",
+      "img": "images/cat-chips.jpg",
+      "subs": [
+        {
+          "id": "chipsy",
+          "name": "شيبسي أصلي",
+          "icon": "🥔",
+          "img": "images/sub-chipsy.jpg"
+        },
+        {
+          "id": "big",
+          "name": "بيج",
+          "icon": "🧀",
+          "img": "images/sub-big.jpg"
+        },
+        {
+          "id": "tiger",
+          "name": "تايجر",
+          "icon": "🐯",
+          "img": "images/sub-tiger.jpg"
+        },
+        {
+          "id": "crunchy",
+          "name": "كرانشي",
+          "icon": "🍟",
+          "img": "images/sub-crunchy.jpg"
+        },
+        {
+          "id": "jaguar",
+          "name": "جاكوار",
+          "icon": "🐆",
+          "img": "images/sub-jaguar.jpg"
+        },
+        {
+          "id": "flamenco",
+          "name": "فلامنكو",
+          "icon": "💃",
+          "img": "images/sub-flamenco.jpg"
+        },
+        {
+          "id": "windows",
+          "name": "يندوز",
+          "icon": "🪟",
+          "img": "images/sub-windows.jpg"
+        },
+        {
+          "id": "chika",
+          "name": "شيكا",
+          "icon": "🍢",
+          "img": "images/sub-chika.jpg"
+        }
+      ]
+    },
+    {
+      "id": "soda",
+      "name": "مشروبات غازية",
+      "icon": "🥤",
+      "img": "images/cat-soda2.jpg",
+      "subs": [
+        {
+          "id": "coca",
+          "name": "كوكاكولا",
+          "icon": "🥤",
+          "img": "images/sub-coca.jpg"
+        },
+        {
+          "id": "pepsi",
+          "name": "بيبسي",
+          "icon": "🥤",
+          "img": "images/sub-pepsi.jpg"
+        },
+        {
+          "id": "schweppes",
+          "name": "شويبس",
+          "icon": "🍋",
+          "img": "images/sub-schweppes.jpg"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "مشروبات طاقة",
+      "icon": "⚡",
+      "img": "images/cat-energy.jpg",
+      "subs": [
+        {
+          "id": "twist",
+          "name": "تويست",
+          "icon": "⚡",
+          "img": "images/sub-twist.jpg"
+        },
+        {
+          "id": "fury",
+          "name": "فيوري",
+          "icon": "⚡",
+          "img": "images/sub-fury.jpg"
+        },
+        {
+          "id": "sting",
+          "name": "إستنج",
+          "icon": "⚡",
+          "img": "images/sub-sting.jpg"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "مياه",
+      "icon": "💧",
+      "img": "images/cat-water.jpg",
+      "subs": []
+    },
+    {
+      "id": "hotdrinks",
+      "name": "مشروبات ساخنة",
+      "icon": "☕",
+      "img": "images/cat-hotdrinks.jpg",
+      "subs": [
+        {
+          "id": "tea",
+          "name": "شاي",
+          "icon": "🫖",
+          "img": "images/sub-tea.jpg"
+        },
+        {
+          "id": "coffee",
+          "name": "قهوة",
+          "icon": "☕",
+          "img": "images/sub-coffee.jpg"
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "m01",
+      "name": "لبن جهينة كامل الدسم",
+      "cat": "dairy",
+      "sub": "milk",
+      "price": 52,
+      "unit": "1 لتر",
+      "icon": "🥛",
+      "img": "images/p-m01.jpg"
+    },
+    {
+      "id": "m02",
+      "name": "لبن المراعي كامل الدسم",
+      "cat": "dairy",
+      "sub": "milk",
+      "price": 55,
+      "unit": "1 لتر",
+      "icon": "🥛",
+      "img": "images/p-m02.jpg"
+    },
+    {
+      "id": "m03",
+      "name": "لبن بيتي",
+      "cat": "dairy",
+      "sub": "milk",
+      "price": 48,
+      "unit": "1 لتر",
+      "icon": "🥛"
+    },
+    {
+      "id": "m04",
+      "name": "لبن رايب",
+      "cat": "dairy",
+      "sub": "milk",
+      "price": 40,
+      "unit": "900 مل",
+      "icon": "🥛",
+      "img": "images/p-m04.jpg"
+    },
+    {
+      "id": "m05",
+      "name": "لبن بودرة نستله",
+      "cat": "dairy",
+      "sub": "milk",
+      "price": 95,
+      "unit": "400 جم",
+      "icon": "🥛"
+    },
+    {
+      "id": "c01",
+      "name": "جبنة بيضاء دمياطي",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 95,
+      "unit": "500 جم",
+      "icon": "🧀",
+      "img": "images/p-c01.jpg"
+    },
+    {
+      "id": "c02",
+      "name": "جبنة رومي قديمة",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 140,
+      "unit": "250 جم",
+      "icon": "🧈",
+      "img": "images/p-c02.jpg"
+    },
+    {
+      "id": "c03",
+      "name": "جبنة شيدر شرائح",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 75,
+      "unit": "200 جم",
+      "icon": "🧀",
+      "img": "images/p-c03.jpg"
+    },
+    {
+      "id": "c04",
+      "name": "جبنة كيري",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 60,
+      "unit": "8 قطع",
+      "icon": "🧀"
+    },
+    {
+      "id": "c05",
+      "name": "جبنة فيتا",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 85,
+      "unit": "500 جم",
+      "icon": "🧀",
+      "img": "images/p-c05.jpg"
+    },
+    {
+      "id": "c06",
+      "name": "جبنة موزاريلا",
+      "cat": "dairy",
+      "sub": "cheese",
+      "price": 110,
+      "unit": "400 جم",
+      "icon": "🧀",
+      "img": "images/p-c06.jpg"
+    },
+    {
+      "id": "p01",
+      "name": "برسيل مسحوق غسيل",
+      "cat": "cleaning",
+      "sub": "powder",
+      "price": 235,
+      "unit": "2.5 كجم",
+      "icon": "🧴",
+      "img": "images/p-p01.jpg"
+    },
+    {
+      "id": "p02",
+      "name": "أريال مسحوق غسيل",
+      "cat": "cleaning",
+      "sub": "powder",
+      "price": 250,
+      "unit": "2.5 كجم",
+      "icon": "🧴"
+    },
+    {
+      "id": "p03",
+      "name": "تايد مسحوق غسيل",
+      "cat": "cleaning",
+      "sub": "powder",
+      "price": 265,
+      "unit": "3 كجم",
+      "icon": "🧴"
+    },
+    {
+      "id": "p04",
+      "name": "كلور مطهر",
+      "cat": "cleaning",
+      "sub": "powder",
+      "price": 35,
+      "unit": "1 لتر",
+      "icon": "🧽",
+      "img": "images/p-p04.jpg"
+    },
+    {
+      "id": "s01",
+      "name": "صابون سائل للأطباق",
+      "cat": "cleaning",
+      "sub": "soap",
+      "price": 95,
+      "unit": "900 مل",
+      "icon": "🫧"
+    },
+    {
+      "id": "s02",
+      "name": "صابون لوكس",
+      "cat": "cleaning",
+      "sub": "soap",
+      "price": 45,
+      "unit": "4 قطع",
+      "icon": "🧼",
+      "img": "images/p-s02.jpg"
+    },
+    {
+      "id": "s03",
+      "name": "صابون ديتول",
+      "cat": "cleaning",
+      "sub": "soap",
+      "price": 55,
+      "unit": "3 قطع",
+      "icon": "🧼",
+      "img": "images/p-s03.jpg"
+    },
+    {
+      "id": "s04",
+      "name": "صابون غسيل قطع",
+      "cat": "cleaning",
+      "sub": "soap",
+      "price": 40,
+      "unit": "5 قطع",
+      "icon": "🧼",
+      "img": "images/p-s04.jpg"
+    },
+    {
+      "id": "t01",
+      "name": "مناديل فاين",
+      "cat": "cleaning",
+      "sub": "tissues",
+      "price": 45,
+      "unit": "200 منديل",
+      "icon": "🧻",
+      "img": "images/p-t01.jpg"
+    },
+    {
+      "id": "t02",
+      "name": "مناديل جيب",
+      "cat": "cleaning",
+      "sub": "tissues",
+      "price": 30,
+      "unit": "10 علب",
+      "icon": "🧻"
+    },
+    {
+      "id": "t03",
+      "name": "ورق مطبخ",
+      "cat": "cleaning",
+      "sub": "tissues",
+      "price": 40,
+      "unit": "2 لفة",
+      "icon": "🧻",
+      "img": "images/p-t03.jpg"
+    },
+    {
+      "id": "h01",
+      "name": "شامبو هيد آند شولدرز",
+      "cat": "cleaning",
+      "sub": "shampoo",
+      "price": 145,
+      "unit": "400 مل",
+      "icon": "🧴",
+      "img": "images/p-h01.jpg"
+    },
+    {
+      "id": "h02",
+      "name": "شامبو بانتين",
+      "cat": "cleaning",
+      "sub": "shampoo",
+      "price": 135,
+      "unit": "400 مل",
+      "icon": "🧴",
+      "img": "images/p-h02.jpg"
+    },
+    {
+      "id": "h03",
+      "name": "شامبو صن سيلك",
+      "cat": "cleaning",
+      "sub": "shampoo",
+      "price": 120,
+      "unit": "400 مل",
+      "icon": "🧴",
+      "img": "images/p-h03.jpg"
+    },
+    {
+      "id": "d01",
+      "name": "بامبرز مقاس 3",
+      "cat": "cleaning",
+      "sub": "pampers",
+      "price": 320,
+      "unit": "40 حفاضة",
+      "icon": "👶"
+    },
+    {
+      "id": "d02",
+      "name": "بامبرز مقاس 4",
+      "cat": "cleaning",
+      "sub": "pampers",
+      "price": 330,
+      "unit": "36 حفاضة",
+      "icon": "👶"
+    },
+    {
+      "id": "d03",
+      "name": "مناديل مبللة للأطفال",
+      "cat": "cleaning",
+      "sub": "pampers",
+      "price": 55,
+      "unit": "72 منديل",
+      "icon": "👶"
+    },
+    {
+      "id": "n01",
+      "name": "تونة حدائق الريف",
+      "cat": "baqala",
+      "sub": "tuna",
+      "price": 70,
+      "unit": "140 جم",
+      "icon": "🐟",
+      "img": "images/p-n01.jpg"
+    },
+    {
+      "id": "n02",
+      "name": "تونة صن باي",
+      "cat": "baqala",
+      "sub": "tuna",
+      "price": 75,
+      "unit": "140 جم",
+      "icon": "🐟",
+      "img": "images/p-n02.jpg"
+    },
+    {
+      "id": "n03",
+      "name": "صلصة هينز",
+      "cat": "baqala",
+      "sub": "sauce",
+      "price": 45,
+      "unit": "320 جم",
+      "icon": "🍅"
+    },
+    {
+      "id": "n04",
+      "name": "معجون طماطم",
+      "cat": "baqala",
+      "sub": "sauce",
+      "price": 38,
+      "unit": "400 جم",
+      "icon": "🍅"
+    },
+    {
+      "id": "n05",
+      "name": "مكرونة إسباجتي",
+      "cat": "baqala",
+      "sub": "pasta",
+      "price": 22,
+      "unit": "400 جم",
+      "icon": "🍝"
+    },
+    {
+      "id": "n06",
+      "name": "مكرونة بنة",
+      "cat": "baqala",
+      "sub": "pasta",
+      "price": 20,
+      "unit": "400 جم",
+      "icon": "🍝"
+    },
+    {
+      "id": "n07",
+      "name": "مكرونة قلم",
+      "cat": "baqala",
+      "sub": "pasta",
+      "price": 22,
+      "unit": "400 جم",
+      "icon": "🍝"
+    },
+    {
+      "id": "n08",
+      "name": "مكرونة إيطالية",
+      "cat": "baqala",
+      "sub": "pasta",
+      "price": 30,
+      "unit": "500 جم",
+      "icon": "🍝",
+      "img": "images/p-n08.jpg"
+    },
+    {
+      "id": "n09",
+      "name": "دجاج كامل مجمد",
+      "cat": "baqala",
+      "sub": "chicken",
+      "price": 190,
+      "unit": "كيلو",
+      "icon": "🍗",
+      "img": "images/p-n09.jpg"
+    },
+    {
+      "id": "n10",
+      "name": "صدور دجاج",
+      "cat": "baqala",
+      "sub": "chicken",
+      "price": 240,
+      "unit": "كيلو",
+      "icon": "🍗"
+    },
+    {
+      "id": "n11",
+      "name": "بانيه دجاج",
+      "cat": "baqala",
+      "sub": "chicken",
+      "price": 220,
+      "unit": "كيلو",
+      "icon": "🍗"
+    },
+    {
+      "id": "n12",
+      "name": "سكر ناعم",
+      "cat": "baqala",
+      "sub": "sugar",
+      "price": 38,
+      "unit": "كيلو",
+      "icon": "🧂"
+    },
+    {
+      "id": "n13",
+      "name": "سكر ناعم",
+      "cat": "baqala",
+      "sub": "sugar",
+      "price": 180,
+      "unit": "5 كيلو",
+      "icon": "🧂"
+    },
+    {
+      "id": "n14",
+      "name": "ملح طعام",
+      "cat": "baqala",
+      "sub": "salt",
+      "price": 12,
+      "unit": "700 جم",
+      "icon": "🧂"
+    },
+    {
+      "id": "n15",
+      "name": "زيت عافية ذرة",
+      "cat": "baqala",
+      "sub": "oil",
+      "price": 115,
+      "unit": "1 لتر",
+      "icon": "🫗"
+    },
+    {
+      "id": "n16",
+      "name": "زيت عباد الشمس",
+      "cat": "baqala",
+      "sub": "oil",
+      "price": 145,
+      "unit": "1.5 لتر",
+      "icon": "🫗"
+    },
+    {
+      "id": "n17",
+      "name": "زيت خليط",
+      "cat": "baqala",
+      "sub": "oil",
+      "price": 210,
+      "unit": "2.5 لتر",
+      "icon": "🫗"
+    },
+    {
+      "id": "n18",
+      "name": "دقيق فاخر",
+      "cat": "baqala",
+      "sub": "flour",
+      "price": 35,
+      "unit": "1 كجم",
+      "icon": "🌾"
+    },
+    {
+      "id": "n19",
+      "name": "دقيق فاخر",
+      "cat": "baqala",
+      "sub": "flour",
+      "price": 165,
+      "unit": "5 كجم",
+      "icon": "🌾"
+    },
+    {
+      "id": "k01",
+      "name": "كيكة بالشوكولاتة",
+      "cat": "sweets",
+      "sub": "cake",
+      "price": 60,
+      "unit": "400 جم",
+      "icon": "🍰"
+    },
+    {
+      "id": "k02",
+      "name": "كيك توينكي",
+      "cat": "sweets",
+      "sub": "cake",
+      "price": 45,
+      "unit": "6 قطع",
+      "icon": "🍰"
+    },
+    {
+      "id": "k03",
+      "name": "كيك بالتمر",
+      "cat": "sweets",
+      "sub": "cake",
+      "price": 55,
+      "unit": "400 جم",
+      "icon": "🍰"
+    },
+    {
+      "id": "k04",
+      "name": "لبان إكسترا",
+      "cat": "sweets",
+      "sub": "gum",
+      "price": 20,
+      "unit": "10 قطع",
+      "icon": "🍬"
+    },
+    {
+      "id": "k05",
+      "name": "لبان كلوريتس",
+      "cat": "sweets",
+      "sub": "gum",
+      "price": 15,
+      "unit": "علبة",
+      "icon": "🍬"
+    },
+    {
+      "id": "k06",
+      "name": "بسكويت شاي",
+      "cat": "sweets",
+      "sub": "biscuits",
+      "price": 40,
+      "unit": "400 جم",
+      "icon": "🍪"
+    },
+    {
+      "id": "k07",
+      "name": "بسكويت أوريو",
+      "cat": "sweets",
+      "sub": "biscuits",
+      "price": 35,
+      "unit": "12 قطعة",
+      "icon": "🍪"
+    },
+    {
+      "id": "k08",
+      "name": "بسكويت ويفر",
+      "cat": "sweets",
+      "sub": "biscuits",
+      "price": 25,
+      "unit": "12 قطعة",
+      "icon": "🍪"
+    },
+    {
+      "id": "k09",
+      "name": "بسكويت مالح",
+      "cat": "sweets",
+      "sub": "biscuits",
+      "price": 20,
+      "unit": "200 جم",
+      "icon": "🍪"
+    },
+    {
+      "id": "g01",
+      "name": "شيبسي أصلي",
+      "cat": "chips",
+      "sub": "chipsy",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "🥔"
+    },
+    {
+      "id": "g02",
+      "name": "شيبسي كبير",
+      "cat": "chips",
+      "sub": "chipsy",
+      "price": 15,
+      "unit": "100 جم",
+      "icon": "🥔"
+    },
+    {
+      "id": "g03",
+      "name": "بيج بالجبنة",
+      "cat": "chips",
+      "sub": "big",
+      "price": 10,
+      "unit": "70 جم",
+      "icon": "🧀"
+    },
+    {
+      "id": "g04",
+      "name": "تايجر",
+      "cat": "chips",
+      "sub": "tiger",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "🐯"
+    },
+    {
+      "id": "g05",
+      "name": "كرانشي",
+      "cat": "chips",
+      "sub": "crunchy",
+      "price": 10,
+      "unit": "50 جم",
+      "icon": "🍟"
+    },
+    {
+      "id": "g06",
+      "name": "جاكوار",
+      "cat": "chips",
+      "sub": "jaguar",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "🐆"
+    },
+    {
+      "id": "g07",
+      "name": "فلامنكو",
+      "cat": "chips",
+      "sub": "flamenco",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "💃"
+    },
+    {
+      "id": "g08",
+      "name": "يندوز",
+      "cat": "chips",
+      "sub": "windows",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "🪟"
+    },
+    {
+      "id": "g09",
+      "name": "شيكا",
+      "cat": "chips",
+      "sub": "chika",
+      "price": 10,
+      "unit": "60 جم",
+      "icon": "🍢"
+    },
+    {
+      "id": "g10",
+      "name": "كراتيه",
+      "cat": "chips",
+      "sub": "chika",
+      "price": 5,
+      "unit": "30 جم",
+      "icon": "🥨"
+    },
+    {
+      "id": "z01",
+      "name": "كوكاكولا",
+      "cat": "soda",
+      "sub": "coca",
+      "price": 40,
+      "unit": "1.5 لتر",
+      "icon": "🥤",
+      "img": "images/p-z01.jpg"
+    },
+    {
+      "id": "z02",
+      "name": "كوكاكولا",
+      "cat": "soda",
+      "sub": "coca",
+      "price": 20,
+      "unit": "330 مل",
+      "icon": "🥤"
+    },
+    {
+      "id": "z03",
+      "name": "كوكاكولا زيرو",
+      "cat": "soda",
+      "sub": "coca",
+      "price": 30,
+      "unit": "1 لتر",
+      "icon": "🥤",
+      "img": "images/p-z03.jpg"
+    },
+    {
+      "id": "z04",
+      "name": "بيبسي",
+      "cat": "soda",
+      "sub": "pepsi",
+      "price": 38,
+      "unit": "1.5 لتر",
+      "icon": "🥤",
+      "img": "images/p-z04.jpg"
+    },
+    {
+      "id": "z05",
+      "name": "بيبسي",
+      "cat": "soda",
+      "sub": "pepsi",
+      "price": 18,
+      "unit": "330 مل",
+      "icon": "🥤"
+    },
+    {
+      "id": "z06",
+      "name": "شويبس ليمون",
+      "cat": "soda",
+      "sub": "schweppes",
+      "price": 35,
+      "unit": "1 لتر",
+      "icon": "🍋",
+      "img": "images/p-z06.jpg"
+    },
+    {
+      "id": "z07",
+      "name": "شويبس تونيك",
+      "cat": "soda",
+      "sub": "schweppes",
+      "price": 22,
+      "unit": "300 مل",
+      "icon": "🍋"
+    },
+    {
+      "id": "e01",
+      "name": "تويست",
+      "cat": "energy",
+      "sub": "twist",
+      "price": 35,
+      "unit": "500 مل",
+      "icon": "⚡",
+      "img": "images/p-e01.jpg"
+    },
+    {
+      "id": "e02",
+      "name": "فيوري",
+      "cat": "energy",
+      "sub": "fury",
+      "price": 40,
+      "unit": "500 مل",
+      "icon": "⚡",
+      "img": "images/p-e02.jpg"
+    },
+    {
+      "id": "e03",
+      "name": "إستنج",
+      "cat": "energy",
+      "sub": "sting",
+      "price": 25,
+      "unit": "330 مل",
+      "icon": "⚡",
+      "img": "images/p-e03.jpg"
+    },
+    {
+      "id": "w01",
+      "name": "مياه نستله",
+      "cat": "water",
+      "sub": null,
+      "price": 12,
+      "unit": "1.5 لتر",
+      "icon": "💧"
+    },
+    {
+      "id": "w02",
+      "name": "مياه نستله",
+      "cat": "water",
+      "sub": null,
+      "price": 7,
+      "unit": "600 مل",
+      "icon": "💧"
+    },
+    {
+      "id": "w03",
+      "name": "مياه نستله",
+      "cat": "water",
+      "sub": null,
+      "price": 30,
+      "unit": "5 لتر",
+      "icon": "💧"
+    },
+    {
+      "id": "w04",
+      "name": "مياه أكوافينا",
+      "cat": "water",
+      "sub": null,
+      "price": 12,
+      "unit": "1.5 لتر",
+      "icon": "💧"
+    },
+    {
+      "id": "w05",
+      "name": "مياه بركة",
+      "cat": "water",
+      "sub": null,
+      "price": 10,
+      "unit": "1.5 لتر",
+      "icon": "💧"
+    },
+    {
+      "id": "hc01",
+      "name": "شاي العروسة",
+      "cat": "hotdrinks",
+      "sub": "tea",
+      "price": 65,
+      "unit": "250 جم",
+      "icon": "🫖"
+    },
+    {
+      "id": "hc02",
+      "name": "شاي ليبتون فتلة",
+      "cat": "hotdrinks",
+      "sub": "tea",
+      "price": 75,
+      "unit": "100 فتلة",
+      "icon": "🫖",
+      "img": "images/p-hc02.jpg"
+    },
+    {
+      "id": "hc03",
+      "name": "شاي أخضر ليبتون",
+      "cat": "hotdrinks",
+      "sub": "tea",
+      "price": 70,
+      "unit": "25 فتلة",
+      "icon": "🍃"
+    },
+    {
+      "id": "hc04",
+      "name": "نسكافيه جولد",
+      "cat": "hotdrinks",
+      "sub": "coffee",
+      "price": 210,
+      "unit": "100 جم",
+      "icon": "☕"
+    },
+    {
+      "id": "hc05",
+      "name": "نسكافيه كلاسيك",
+      "cat": "hotdrinks",
+      "sub": "coffee",
+      "price": 180,
+      "unit": "190 جم",
+      "icon": "☕",
+      "img": "images/p-hc05.jpg"
+    },
+    {
+      "id": "hc06",
+      "name": "كافيه نجمة",
+      "cat": "hotdrinks",
+      "sub": "coffee",
+      "price": 95,
+      "unit": "250 جم",
+      "icon": "☕"
+    },
+    {
+      "id": "hc07",
+      "name": "قهوة تركي",
+      "cat": "hotdrinks",
+      "sub": "coffee",
+      "price": 85,
+      "unit": "200 جم",
+      "icon": "☕"
+    }
+  ]
+}
