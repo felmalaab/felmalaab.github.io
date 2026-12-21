@@ -291,7 +291,7 @@
       "price": 52,
       "unit": "1 لتر",
       "icon": "🥛",
-      "img": "images/p-m01.jpg"
+      "img": "images/sub-milk.jpg"
     },
     {
       "id": "m02",
@@ -401,7 +401,7 @@
       "price": 235,
       "unit": "2.5 كجم",
       "icon": "🧴",
-      "img": "images/p-p01.jpg"
+      "img": "images/sub-powder.jpg"
     },
     {
       "id": "p02",
@@ -461,7 +461,7 @@
       "price": 55,
       "unit": "3 قطع",
       "icon": "🧼",
-      "img": "images/p-s03.jpg"
+      "img": "images/sub-soap.jpg"
     },
     {
       "id": "s04",
@@ -471,7 +471,7 @@
       "price": 40,
       "unit": "5 قطع",
       "icon": "🧼",
-      "img": "images/p-s04.jpg"
+      "img": "images/sub-soap.jpg"
     },
     {
       "id": "t01",
@@ -481,7 +481,7 @@
       "price": 45,
       "unit": "200 منديل",
       "icon": "🧻",
-      "img": "images/p-t01.jpg"
+      "img": "images/sub-tissues.jpg"
     },
     {
       "id": "t02",
@@ -521,7 +521,7 @@
       "price": 135,
       "unit": "400 مل",
       "icon": "🧴",
-      "img": "images/p-h02.jpg"
+      "img": "images/sub-shampoo.jpg"
     },
     {
       "id": "h03",
@@ -531,7 +531,7 @@
       "price": 120,
       "unit": "400 مل",
       "icon": "🧴",
-      "img": "images/p-h03.jpg"
+      "img": "images/sub-shampoo.jpg"
     },
     {
       "id": "d01",
@@ -641,7 +641,7 @@
       "price": 30,
       "unit": "500 جم",
       "icon": "🍝",
-      "img": "images/p-n08.jpg"
+      "img": "images/sub-pasta.jpg"
     },
     {
       "id": "n09",

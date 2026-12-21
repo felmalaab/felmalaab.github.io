@@ -12,10 +12,10 @@
 | `images/p-c03.jpg` | جبنة شيدر شرائح (200 جم) | White cheddar cheese sliced CNE.jpg | CNEcija12345 | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:White_cheddar_cheese_sliced_CNE.jpg) |
 | `images/p-c05.jpg` | جبنة فيتا (500 جم) | Feta Cheese.jpg | JJ Harrison (https://www.jjharrison.com.au/) | CC BY-SA 2.5 | [المصدر](https://commons.wikimedia.org/wiki/File:Feta_Cheese.jpg) |
 | `images/p-c06.jpg` | جبنة موزاريلا (400 جم) | Mozzarella cheese.jpg | Jon Sullivan | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Mozzarella_cheese.jpg) |
-| `images/p-e01.jpg` | تويست (500 مل) | Canadian energy drink bottle.jpg | 1015saturdaynight | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Canadian_energy_drink_bottle.jpg) |
-| `images/p-e02.jpg` | فيوري (500 مل) | Energy Drink Battery Cans.jpg | Klooni | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Energy_Drink_Battery_Cans.jpg) |
-| `images/p-e03.jpg` | إستنج (330 مل) | Speed Can Energy Drink 250ml.jpg | মোহাম্মদ জনি হোসেন | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Speed_Can_Energy_Drink_250ml.jpg) |
-| `images/p-h01.jpg` | شامبو هيد آند شولدرز (400 مل) | VS SASSON SHAMPOO CHINA VERSION.jpg | Dinkun Chen | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:VS_SASSON_SHAMPOO_CHINA_VERSION.jpg) |
+| `images/p-e01.jpg` | تويست (500 مل) | Twist energy can | Twist | صورة منتج البراند من صفحة متجر | [المصدر](https://cstore-egy.com/media/catalog/product/cache/3cd832d008bbaa82d4cd47fd54a6136a/p/r/product_image_6224003311121.jpeg) |
+| `images/p-e02.jpg` | فيوري (500 مل) | Orange energy drink.jpg | Corn cheese | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Orange_energy_drink.jpg) |
+| `images/p-e03.jpg` | إستنج (330 مل) | Sting Berry Blast | Open Food Facts contributors | CC BY-SA (Open Food Facts) | [المصدر](https://world.openfoodfacts.org/) |
+| `images/p-h01.jpg` | شامبو هيد آند شولدرز (400 مل) | Head & Shoulders bottle | Head & Shoulders | صورة منتج البراند من صفحة متجر | [المصدر](https://alhabeebmarket.com/storage/product/25121/31427.jpg) |
 | `images/p-h02.jpg` | شامبو بانتين (400 مل) | Hair shampoos, conditioners and other hair care products in liter | Pittigrilli | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Hair_shampoos,_conditioners_and_other_hair_care_products_in_liter_bottles_for_use_in_hair_salon.jpg) |
 | `images/p-h03.jpg` | شامبو صن سيلك (400 مل) | A basic of shampoo.jpg | Knites | CC0 | [المصدر](https://commons.wikimedia.org/wiki/File:A_basic_of_shampoo.jpg) |
 | `images/p-hc02.jpg` | شاي ليبتون فتلة (100 فتلة) | Lipton-mug-tea.jpg | Evan-Amos | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Lipton-mug-tea.jpg) |
@@ -23,7 +23,7 @@
 | `images/p-m01.jpg` | لبن جهينة كامل الدسم (1 لتر) | Milk bottle and two doughnuts.jpg | www.Pixel.la Free Stock Photos | CC0 | [المصدر](https://commons.wikimedia.org/wiki/File:Milk_bottle_and_two_doughnuts.jpg) |
 | `images/p-m02.jpg` | لبن المراعي كامل الدسم (1 لتر) | Milk-bottle.jpg | FiveRings (talk) | CC BY 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg) |
 | `images/p-m04.jpg` | لبن رايب (900 مل) | Yogurt drink.jpg | Amuzujoe | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Yogurt_drink.jpg) |
-| `images/p-n01.jpg` | تونة حدائق الريف (140 جم) | Open Food Facts: Rio Mare Tonno | Open Food Facts contributors | CC BY-SA (Open Food Facts) | [المصدر](https://images.openfoodfacts.org/images/products/800/403/010/8196/front_de.3.400.jpg) |
+| `images/p-n01.jpg` | تونة حدائق الريف (140 جم) | حدائق الريف pack shot | حدائق الريف | صورة منتج البراند من صفحة متجر | [المصدر](https://shop.alamer-market.com/storage/images/products//6281014300001.png) |
 | `images/p-n02.jpg` | تونة صن باي (140 جم) | USDA 2026 Fish canned.png | U.S. Department of Health and Human Services | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:USDA_2026_Fish_canned.png) |
 | `images/p-n08.jpg` | مكرونة إيطالية (500 جم) | Pasta Shapes (4035691336).jpg | THOR | CC BY 2.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Pasta_Shapes_(4035691336).jpg) |
 | `images/p-n09.jpg` | دجاج كامل مجمد (كيلو) | Whole raw chicken - Japan Dec 22 2019.jpeg | Nesnad | CC BY 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg) |
@@ -78,7 +78,7 @@
 | `images/sub-tea.jpg` | مشروبات ساخنة - شاي | Tea box - MG 7819.jpg | Sukkoria | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Tea_box_-_MG_7819.jpg) |
 | `images/sub-tiger.jpg` | شيبسي وكراتيه - تايجر | Potato-Chips.jpg | Evan-Amos          for those who dont know, t | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg) |
 | `images/sub-tissues.jpg` | منظفات - مناديل | Tissue box.jpg | WikiGrower1 | CC BY 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Tissue_box.jpg) |
-| `images/sub-tuna.jpg` | بقالة - تونة | Open Food Facts: Rio Mare Tonno | Open Food Facts contributors | CC BY-SA (Open Food Facts) | [المصدر](https://images.openfoodfacts.org/images/products/800/403/010/8196/front_de.3.400.jpg) |
+| `images/sub-tuna.jpg` | بقالة - تونة | حدائق الريف pack shot | حدائق الريف | صورة منتج البراند من صفحة متجر | [المصدر](https://shop.alamer-market.com/storage/images/products//6281014300001.png) |
 | `images/sub-twist.jpg` | مشروبات طاقة - تويست | Finnish energy drink ED greenfruit 11-2022 tilted.jpg | Nadja Susivainio | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Finnish_energy_drink_ED_greenfruit_11-2022_tilted.jpg) |
 | `images/sub-windows.jpg` | شيبسي وكراتيه - يندوز | Potato-Chips.jpg | Evan-Amos          for those who dont know, t | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg) |
 
@@ -96,7 +96,7 @@
 | `images/p-g02.jpg` | شيبسي حار (بالشطة) | Amazon — https://m.media-amazon.com/images/I/711Ql1u0ZfL.jpg |
 | `images/p-g03.jpg` | بيج كاتيل (شرائح) | صفحة المنتج على متجر مصري (Hypermousa) — https://market.hypermousa.com/3527-large_default/%D8%A8%D9%8A%D8%AC-%D8%B4%D9%8A%D8%A8%D8%B3-%D9%84%D9%8A%D9%85%D9%88%D9%86-%D8%AD%D9%84%D9%88-53-63-%D8%AC%D8%B1%D8%A7%D9%85-%D9%85%D9%82%D8%B1%D9%85%D8%B4%D8%A7%D8%AA-%D9%85%D8%B9%D8%A8%D8%A3%D9%87.jpg |
 | `images/p-g04.jpg` | تايجر | صفحة المنتج على Carrefour Egypt (cdn.mafrservices.com) |
-| `images/p-g05.jpg` | كرانشي (Cheetos Crunchy) | متجر Salla — https://cdn.salla.sa/EZGPrG/3062587e-c1e6-466a-a7ff-bff38ca55c0f-980.46875x1000-O6TRiAI5yxfKdUfs6wZV7JSABZ3MB2LFZ9oow4Ic.jpg |
+| `images/p-g05.jpg` | كرانشي (شيبسي) | Kranshy pack shot | Kranshy | صورة منتج البراند من صفحة متجر | [المصدر](https://cdn.vatrin.app/wwwfacebookcommohamedelshafee/kranshybtamlflflalhlw-0-1752322620101.jpg) |
 | `images/p-g06.jpg` | جاكوار PUFFS | صفحة المنتج على Qebox (web.qebox.app) |
 | `images/p-g07.jpg` | فلامنكو (بالشطة والليمون) | Al Habeeb Market — https://alhabeebmarket.com/storage/product/13137/13207.png |
 | `images/p-g08.jpg` | يندوز | Americana Foods — https://www.americanafoods.com/wp-content/uploads/2024/06/New-Project-2024-06-06T154109.616-1.png |
