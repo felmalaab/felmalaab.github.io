@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { makeCover } from './make-cover.mjs';
 import { join, resolve } from 'node:path';
 
 const repo = 'https://github.com/felmalaab/felmalaab.github.io.git';
@@ -33,9 +34,21 @@ function parse(path) {
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(date) || !Number.isFinite(Date.parse(date)) || Date.parse(date) > Date.now() + 300000) fail('Use a valid, non-future ISO timestamp with seconds and timezone');
   if (!Array.isArray(d.paragraphs) || d.paragraphs.length < 2 || d.paragraphs.length > 12) fail('Supply 2–12 plain-text paragraphs');
   if (!Array.isArray(d.sources) || !d.sources.length || d.sources.length > 5) fail('Supply 1–5 verified sources');
-  const cover = d.cover === undefined ? 'assets/img/cover-news.svg' : text(d.cover, 'cover', 180);
+  const generatedCover = d.cover === undefined;
+  const cover = generatedCover ? `assets/img/news-${key}.png` : text(d.cover, 'cover', 180);
   if (!/^assets\/img\/[a-z0-9][a-z0-9-]*\.(?:svg|webp|png|jpe?g)$/.test(cover)) fail('Cover must be an existing, rights-cleared site asset inside assets/img');
-  return { key, file: `news-${key}.html`, title: text(d.title, 'title', 165), category: text(d.category, 'category', 90), summary: text(d.summary, 'summary', 400), publishedAt: date, paragraphs: d.paragraphs.map(p => text(p, 'paragraph', 1500)), sources: d.sources.map(source), cover, coverAlt: text(d.coverAlt ?? 'غلاف توضيحي للخبر', 'coverAlt', 180) };
+  const orientation = d.orientation === undefined ? 'landscape' : text(d.orientation, 'orientation', 12);
+  if (!['landscape', 'portrait'].includes(orientation)) fail('orientation must be landscape or portrait');
+  let match = null;
+  if (d.match !== undefined) {
+    if (typeof d.match !== 'object' || d.match === null) fail('match must be an object');
+    const home = text(d.match.home, 'match.home', 60);
+    const away = text(d.match.away, 'match.away', 60);
+    const score = d.match.score === undefined ? '' : text(d.match.score, 'match.score', 12);
+    if (score && !/^[0-9]{1,2}\s*[-–]\s*[0-9]{1,2}$/.test(score)) fail('match.score must look like 2-1');
+    match = { home, away, score };
+  }
+  return { key, file: `news-${key}.html`, generatedCover, orientation, match, title: text(d.title, 'title', 165), category: text(d.category, 'category', 90), summary: text(d.summary, 'summary', 400), publishedAt: date, paragraphs: d.paragraphs.map(p => text(p, 'paragraph', 1500)), sources: d.sources.map(source), cover, coverAlt: text(d.coverAlt ?? 'غلاف توضيحي للخبر', 'coverAlt', 180) };
 }
 const cairo = {timeZone: 'Africa/Cairo'};
 const shortDate = d => new Intl.DateTimeFormat('en-CA', { ...cairo,year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date(d));
@@ -64,7 +77,24 @@ function article(template, d) {
   return template.replace(/<main id="main">[\s\S]*?<\/main>/, () => main)
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(d.title)} | في الملعب</title>`)
     .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(d.summary)}">`)
-    .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${site}${d.file}">`);
+    .replace(/<link rel="canonical" href="[^"]*">/, () => `<link rel="canonical" href="${site}${d.file}">`)
+    .replace('</head>', () => {
+      const img = site + d.cover;
+      const w = d.orientation === 'portrait' ? 1080 : 1200;
+      const h = d.orientation === 'portrait' ? 1350 : 630;
+      return `<meta property="og:site_name" content="في الملعب">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(d.title)}">
+<meta property="og:description" content="${esc(d.summary)}">
+<meta property="og:url" content="${site}${d.file}">
+<meta property="og:image" content="${esc(img)}">
+<meta property="og:image:width" content="${w}">
+<meta property="og:image:height" content="${h}">
+<meta property="og:image:alt" content="${esc(d.coverAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(img)}">
+</head>`;
+    });
 }
 function card(d) {
   return `<a class="news-card" href="${d.file}">
@@ -88,6 +118,10 @@ function publish(d, check) {
     const duplicate = posts.find(p => p.key === d.key || normalized(p.title) === normalized(d.title) || p.sources[0] === d.sources[0].url);
     if (duplicate) return {status:'duplicate',url:site+duplicate.file};
     if (existsSync(join(dir,d.file)) || sitemap.includes(`<loc>${site}${d.file}</loc>`) || seedHeadlines.includes(normalized(d.title))) fail('Looks like an existing article; nothing changed');
+    if (d.generatedCover) {
+      mkdirSync(join(dir, 'assets', 'img'), { recursive: true });
+      makeCover({ title: d.title, category: d.category, match: d.match }, join(dir, d.cover), { orientation: d.orientation });
+    }
     if (!existsSync(join(dir,d.cover)) || !statSync(join(dir,d.cover)).isFile()) fail('Cover not found in production repository');
     const template = read('news-gila.html');
     const rendered = article(template,d);
@@ -101,7 +135,7 @@ function publish(d, check) {
     posts.push({ key:d.key,file:d.file,title:d.title,sources:d.sources.map(p=>p.url) });
     mkdirSync(join(dir,'tools'),{recursive:true});
     write(manifest,JSON.stringify(posts,null,2)+'\n');
-    git(dir,['add','--',d.file,'index.html','sitemap.xml',manifest]);
+    git(dir,['add','--',d.file,'index.html','sitemap.xml',manifest,d.cover]);
     git(dir,['diff','--cached','--check']);
     if (check) return {status:'checked',url:site+d.file};
     git(dir,['-c','user.name=في الملعب','-c','user.email=felmalaab@users.noreply.github.com','commit','--quiet','-m',`Add article: ${d.key}`]);
