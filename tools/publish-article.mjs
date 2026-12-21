@@ -120,7 +120,7 @@ function publish(d, check) {
     if (existsSync(join(dir,d.file)) || sitemap.includes(`<loc>${site}${d.file}</loc>`) || seedHeadlines.includes(normalized(d.title))) fail('Looks like an existing article; nothing changed');
     if (d.generatedCover) {
       mkdirSync(join(dir, 'assets', 'img'), { recursive: true });
-      makeCover({ title: d.title, category: d.category, match: d.match }, join(dir, d.cover), { orientation: d.orientation });
+      makeCover({ title: d.title, category: d.category, match: d.match, date: d.publishedAt }, join(dir, d.cover), { orientation: d.orientation });
     }
     if (!existsSync(join(dir,d.cover)) || !statSync(join(dir,d.cover)).isFile()) fail('Cover not found in production repository');
     const template = read('news-gila.html');

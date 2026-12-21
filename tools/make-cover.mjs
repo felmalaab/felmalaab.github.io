@@ -25,8 +25,9 @@ function chromeBin() {
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function cairoDate(d = new Date()) {
-  return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+function cairoDate(d) {
+  const when = d ? new Date(d) : new Date();
+  return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(Number.isNaN(when.getTime()) ? new Date() : when);
 }
 
 function html(a, w, h) {
@@ -74,7 +75,7 @@ function html(a, w, h) {
     <div class="chip">${esc(a.category || 'كرة القدم')}</div>
   </div>
   <div class="mid">${scoreline}<h1>${esc(a.title)}</h1></div>
-  <div class="bot"><div class="date">${esc(cairoDate())}</div><div class="dom">felmalaab.github.io</div></div>
+  <div class="bot"><div class="date">${esc(cairoDate(a.date))}</div><div class="dom">felmalaab.github.io</div></div>
 </div>
 </body></html>`;
 }
