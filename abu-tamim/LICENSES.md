@@ -23,7 +23,7 @@
 | `images/p-m01.jpg` | لبن جهينة كامل الدسم (1 لتر) | Milk bottle and two doughnuts.jpg | www.Pixel.la Free Stock Photos | CC0 | [المصدر](https://commons.wikimedia.org/wiki/File:Milk_bottle_and_two_doughnuts.jpg) |
 | `images/p-m02.jpg` | لبن المراعي كامل الدسم (1 لتر) | Milk-bottle.jpg | FiveRings (talk) | CC BY 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Milk-bottle.jpg) |
 | `images/p-m04.jpg` | لبن رايب (900 مل) | Yogurt drink.jpg | Amuzujoe | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Yogurt_drink.jpg) |
-| `images/p-n01.jpg` | تونة حدائق الريف (140 جم) | Canned and packaged tuna on supermarket shelves.jpg | Daniel Case | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Canned_and_packaged_tuna_on_supermarket_shelves.jpg) |
+| `images/p-n01.jpg` | تونة حدائق الريف (140 جم) | Open Food Facts: Rio Mare Tonno | Open Food Facts contributors | CC BY-SA (Open Food Facts) | [المصدر](https://images.openfoodfacts.org/images/products/800/403/010/8196/front_de.3.400.jpg) |
 | `images/p-n02.jpg` | تونة صن باي (140 جم) | USDA 2026 Fish canned.png | U.S. Department of Health and Human Services | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:USDA_2026_Fish_canned.png) |
 | `images/p-n08.jpg` | مكرونة إيطالية (500 جم) | Pasta Shapes (4035691336).jpg | THOR | CC BY 2.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Pasta_Shapes_(4035691336).jpg) |
 | `images/p-n09.jpg` | دجاج كامل مجمد (كيلو) | Whole raw chicken - Japan Dec 22 2019.jpeg | Nesnad | CC BY 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg) |
@@ -78,7 +78,7 @@
 | `images/sub-tea.jpg` | مشروبات ساخنة - شاي | Tea box - MG 7819.jpg | Sukkoria | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Tea_box_-_MG_7819.jpg) |
 | `images/sub-tiger.jpg` | شيبسي وكراتيه - تايجر | Potato-Chips.jpg | Evan-Amos          for those who dont know, t | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg) |
 | `images/sub-tissues.jpg` | منظفات - مناديل | Tissue box.jpg | WikiGrower1 | CC BY 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Tissue_box.jpg) |
-| `images/sub-tuna.jpg` | بقالة - تونة | Canned and packaged tuna on supermarket shelves.jpg | Daniel Case | CC BY-SA 3.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Canned_and_packaged_tuna_on_supermarket_shelves.jpg) |
+| `images/sub-tuna.jpg` | بقالة - تونة | Open Food Facts: Rio Mare Tonno | Open Food Facts contributors | CC BY-SA (Open Food Facts) | [المصدر](https://images.openfoodfacts.org/images/products/800/403/010/8196/front_de.3.400.jpg) |
 | `images/sub-twist.jpg` | مشروبات طاقة - تويست | Finnish energy drink ED greenfruit 11-2022 tilted.jpg | Nadja Susivainio | CC BY-SA 4.0 | [المصدر](https://commons.wikimedia.org/wiki/File:Finnish_energy_drink_ED_greenfruit_11-2022_tilted.jpg) |
 | `images/sub-windows.jpg` | شيبسي وكراتيه - يندوز | Potato-Chips.jpg | Evan-Amos          for those who dont know, t | Public domain | [المصدر](https://commons.wikimedia.org/wiki/File:Potato-Chips.jpg) |
 
@@ -86,4 +86,22 @@
 
 الذكر هنا (اسم الملف + المؤلف + الترخيص + الرابط) هو الإسناد المطلوب في CC BY وCC BY-SA.
 
-**ملاحظة:** براندات الشيبسي المصري (شيبسي، بيج، تايجر، كرانشي، جاكوار، فلامنكو، يندوز، شيكا) مفيش لها صور بترخيص حر؛ المنتجات دي بتعرض صورة شيبسي حقيقية عامة لحد ما تتحط صورة المنتج من المحل.
+## صور براندات الشيبسي (pack shots)
+
+صور براندات الشيبسي مش بترخيص حر، فهي صور المنتج الرسمية للبراند نفسه (pack shot) اتجابت من صفحات المتاجر اللي بتبيع المنتج، وبتُستخدم هنا للتعريف بالمنتج اللي بيتباع في المحل. لو المحل صوّر المنتجات بنفسه، استبدل الملفات دي بصوره.
+
+| الملف | المنتج | مصدر الصورة |
+| --- | --- | --- |
+| `images/p-g01.jpg` | شيبسي بالجبنة | Amazon — https://m.media-amazon.com/images/I/8142Gqm5p4L.jpg |
+| `images/p-g02.jpg` | شيبسي حار (بالشطة) | Amazon — https://m.media-amazon.com/images/I/711Ql1u0ZfL.jpg |
+| `images/p-g03.jpg` | بيج كاتيل (شرائح) | صفحة المنتج على متجر مصري (Hypermousa) — https://market.hypermousa.com/3527-large_default/%D8%A8%D9%8A%D8%AC-%D8%B4%D9%8A%D8%A8%D8%B3-%D9%84%D9%8A%D9%85%D9%88%D9%86-%D8%AD%D9%84%D9%88-53-63-%D8%AC%D8%B1%D8%A7%D9%85-%D9%85%D9%82%D8%B1%D9%85%D8%B4%D8%A7%D8%AA-%D9%85%D8%B9%D8%A8%D8%A3%D9%87.jpg |
+| `images/p-g04.jpg` | تايجر | صفحة المنتج على Carrefour Egypt (cdn.mafrservices.com) |
+| `images/p-g05.jpg` | كرانشي (Cheetos Crunchy) | متجر Salla — https://cdn.salla.sa/EZGPrG/3062587e-c1e6-466a-a7ff-bff38ca55c0f-980.46875x1000-O6TRiAI5yxfKdUfs6wZV7JSABZ3MB2LFZ9oow4Ic.jpg |
+| `images/p-g06.jpg` | جاكوار PUFFS | صفحة المنتج على Qebox (web.qebox.app) |
+| `images/p-g07.jpg` | فلامنكو (بالشطة والليمون) | Al Habeeb Market — https://alhabeebmarket.com/storage/product/13137/13207.png |
+| `images/p-g08.jpg` | يندوز | Americana Foods — https://www.americanafoods.com/wp-content/uploads/2024/06/New-Project-2024-06-06T154109.616-1.png |
+| `images/p-g09.jpg` | شيكا تشيبس | Jordina — https://jordinajo.com/uploads/2022/09/chika-chips-606x573.jpg |
+
+الصور دي اتقصّت ومصغّرة على 360×360 بخلفية بيضا عشان تبان زي بعض في الكروت.
+
+**ملاحظة:** المنتجات اللي لسه ملهاش صورة خاصة بيها بتعرض صورة القسم/الفرع اللي بتنتمي ليه (زي صورة رف التونة)، وكلها صور حقيقية من Wikimedia Commons.
