@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { makeCover } from './make-cover.mjs';
+import { findPhoto } from './fetch-photo.mjs';
 import { join, resolve } from 'node:path';
 
 const repo = 'https://github.com/felmalaab/felmalaab.github.io.git';
@@ -48,7 +49,11 @@ function parse(path) {
     if (score && !/^[0-9]{1,2}\s*[-–]\s*[0-9]{1,2}$/.test(score)) fail('match.score must look like 2-1');
     match = { home, away, score };
   }
-  return { key, file: `news-${key}.html`, generatedCover, orientation, match, title: text(d.title, 'title', 165), category: text(d.category, 'category', 90), summary: text(d.summary, 'summary', 400), publishedAt: date, paragraphs: d.paragraphs.map(p => text(p, 'paragraph', 1500)), sources: d.sources.map(source), cover, coverAlt: text(d.coverAlt ?? 'غلاف توضيحي للخبر', 'coverAlt', 180) };
+  let photoQueries = [];
+  if (d.photoQuery !== undefined) {
+    photoQueries = Array.isArray(d.photoQuery) ? d.photoQuery.map(q => text(q, 'photoQuery', 120)) : [text(d.photoQuery, 'photoQuery', 120)];
+  }
+  return { key, file: `news-${key}.html`, generatedCover, orientation, match, photoQueries, title: text(d.title, 'title', 165), category: text(d.category, 'category', 90), summary: text(d.summary, 'summary', 400), publishedAt: date, paragraphs: d.paragraphs.map(p => text(p, 'paragraph', 1500)), sources: d.sources.map(source), cover, coverAlt: text(d.coverAlt ?? 'غلاف توضيحي للخبر', 'coverAlt', 180) };
 }
 const cairo = {timeZone: 'Africa/Cairo'};
 const shortDate = d => new Intl.DateTimeFormat('en-CA', { ...cairo,year:'numeric',month:'2-digit',day:'2-digit' }).format(new Date(d));
@@ -105,7 +110,7 @@ function card(d) {
 function git(dir, args) {
   return execFileSync('git',args,{cwd:dir,encoding:'utf8',stdio:['ignore','pipe','pipe'],env:{...process.env,GIT_TERMINAL_PROMPT:'0'}}).trim();
 }
-function publish(d, check) {
+async function publish(d, check) {
   const dir = mkdtempSync(join(tmpdir(),'felmalaab-publish-'));
   try {
     git(dir,['clone','--quiet','--depth=1','--branch','main','--',repo,dir]);
@@ -120,7 +125,15 @@ function publish(d, check) {
     if (existsSync(join(dir,d.file)) || sitemap.includes(`<loc>${site}${d.file}</loc>`) || seedHeadlines.includes(normalized(d.title))) fail('Looks like an existing article; nothing changed');
     if (d.generatedCover) {
       mkdirSync(join(dir, 'assets', 'img'), { recursive: true });
-      makeCover({ title: d.title, category: d.category, match: d.match, date: d.publishedAt }, join(dir, d.cover), { orientation: d.orientation });
+      let photo = null;
+      for (const q of d.photoQueries) {
+        photo = await findPhoto(q).catch(() => null);
+        if (photo) break;
+      }
+      makeCover({
+        title: d.title, category: d.category, match: d.match, date: d.publishedAt,
+        photo: photo ? photo.file : null, photoKind: photo ? photo.kind : null, credit: photo ? photo.credit : null
+      }, join(dir, d.cover), { orientation: d.orientation });
     }
     if (!existsSync(join(dir,d.cover)) || !statSync(join(dir,d.cover)).isFile()) fail('Cover not found in production repository');
     const template = read('news-gila.html');
@@ -146,7 +159,7 @@ function publish(d, check) {
 }
 try {
   if (!(process.argv.length === 3 || (process.argv.length === 4 && process.argv[3] === '--check'))) fail('Usage: node tools/publish-article.mjs ARTICLE.json [--check]');
-  console.log(JSON.stringify(publish(parse(resolve(process.argv[2])),process.argv[3] === '--check')));
+  console.log(JSON.stringify(await publish(parse(resolve(process.argv[2])),process.argv[3] === '--check')));
 } catch (e) {
   console.error(e.stderr ? 'Git operation failed. Verify the current remote state before retrying; the script never force-pushes.' : e.message);
   process.exitCode = 1;

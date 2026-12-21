@@ -26,7 +26,7 @@ function cairoDate(d) {
     .format(Number.isNaN(when.getTime()) ? new Date() : when);
 }
 
-function html(a, w, h, photoFile) {
+export function html(a, w, h, photoFile) {
   const portrait = h > w;
   const hasPhoto = Boolean(photoFile);
   const m = a.match && a.match.home && a.match.away ? a.match : null;
@@ -37,6 +37,7 @@ function html(a, w, h, photoFile) {
   const headSize = hasPhoto ? (portrait ? 52 : 40) : (m ? (portrait ? 40 : 33) : (portrait ? 60 : 52));
   const clamp = hasPhoto ? (portrait ? 4 : 3) : (m ? 2 : 3);
   const photoUrl = photoFile ? 'file://' + photoFile : '';
+  const maskDir = portrait ? 'to bottom, #000 55%, transparent 100%' : 'to right, #000 62%, transparent 100%';
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -53,8 +54,13 @@ function html(a, w, h, photoFile) {
   .photo{position:absolute;${portrait ? 'left:0;right:0;top:0;height:58%;display:flex;align-items:flex-end;justify-content:center' : 'left:0;top:0;bottom:0;width:46%;display:flex;align-items:flex-end;justify-content:center'}}
   .photo img{${portrait ? 'max-height:100%;max-width:86%' : 'max-height:96%;max-width:94%'};object-fit:contain;object-position:bottom center;
     filter:drop-shadow(0 18px 34px rgba(0,0,0,.55))}
+  .photo.crest{align-items:center}
+  .photo.crest img{max-height:${portrait ? '44%' : '56%'};max-width:${portrait ? '62%' : '74%'};object-position:center}
+  .photo.fill img{width:100%;height:100%;max-height:none;max-width:100%;object-fit:cover;object-position:center top;
+    -webkit-mask-image:linear-gradient(${maskDir});
+    mask-image:linear-gradient(${maskDir})}
   .fade{position:absolute;${portrait ? 'left:0;right:0;top:0;height:58%' : 'left:0;top:0;bottom:0;width:46%'};
-    background:linear-gradient(${portrait ? 'to bottom, rgba(4,20,13,0) 55%, rgba(4,20,13,.92) 100%' : 'to left, rgba(4,20,13,0) 55%, rgba(4,20,13,.92) 100%'})}
+    background:linear-gradient(${portrait ? 'to bottom, rgba(4,20,13,0) 55%, rgba(4,20,13,.92) 100%' : 'to right, rgba(4,20,13,0) 60%, rgba(4,20,13,.95) 100%'})}
   .text{position:absolute;z-index:3;${portrait ? 'left:0;right:0;bottom:0;top:52%;padding:0 62px 54px' : 'right:0;top:0;bottom:0;left:44%;padding:50px 56px 46px 24px'};
     display:flex;flex-direction:column;justify-content:${portrait ? 'flex-start' : 'space-between'}}
   .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto}
@@ -77,7 +83,7 @@ function html(a, w, h, photoFile) {
   .credit{position:absolute;z-index:4;${portrait ? 'left:62px;top:59%' : 'left:14px;bottom:9px'};color:#6f857b;font-size:12px;direction:ltr;opacity:.85}
 </style></head><body><div class="card">
   <div class="pitch"><svg viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none" stroke="#a7eac9" stroke-width="2"><rect x="60" y="30" width="1080" height="360" rx="6"/><line x1="600" y1="30" x2="600" y2="390"/><circle cx="600" cy="210" r="80"/><rect x="60" y="120" width="150" height="180"/><rect x="990" y="120" width="150" height="180"/></svg></div>
-  ${hasPhoto ? `<div class="glow"></div><div class="photo"><img src="${photoUrl}"></div><div class="fade"></div>` : ''}
+  ${hasPhoto ? `<div class="glow"></div><div class="photo ${a.photoStyle || (a.photoKind === 'crest' ? 'crest' : 'cutout')}"><img src="${photoUrl}"></div>${(a.photoStyle === 'fill') ? '' : '<div class="fade"></div>'}` : ''}
   <div class="text">
     <div class="top">
       <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#34d07d" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z"/><path d="M12 3v4.2M4.4 9.6l3.5 2.5M19.6 9.6l-3.5 2.5M8 19.2l1.9-3.5M16 19.2l-1.9-3.5"/></svg></div>
@@ -100,7 +106,9 @@ export function makeCover(article, outPath, opts = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'felmalaab-cover-'));
   try {
     const htmlPath = join(dir, 'cover.html');
-    writeFileSync(htmlPath, html(article, w, h, article.photo), 'utf8');
+    const markup = html(article, w, h, article.photo);
+    writeFileSync(htmlPath, markup, 'utf8');
+    if (process.env.COVER_DEBUG) writeFileSync(outPath + '.html', markup, 'utf8');
     execFileSync(chrome, [
       '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
       '--force-device-scale-factor=1', `--window-size=${w},${h}`, '--default-background-color=00000000',
