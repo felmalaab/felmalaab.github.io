@@ -1,5 +1,5 @@
 /* service worker — تشغيل أوفلاين */
-var CACHE = 'tahaddi-marifa-v1';
+var CACHE = 'soal-wagawab-v2';
 var ASSETS = [
   './',
   './index.html',

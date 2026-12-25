@@ -3,35 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تحدي المعرفة — كورة وفن وتاريخ وجغرافيا</title>
-<meta name="description" content="لعبة أسئلة عربية سريعة: كورة، فن وسينما، تاريخ، جغرافيا، ومعلومات عامة. الأسئلة بتصعب كل ما تجاوب صح.">
-<meta name="theme-color" content="#052e16">
+<title>سؤال وجواب — لعبة أسئلة عربية</title>
+<meta name="description" content="لعبة أسئلة عربية بـ٥ أقسام و٨ مستويات: كورة، فن وسينما، تاريخ، جغرافيا، ومعلومات عامة. الأسئلة بتصعب مع كل مستوى.">
+<meta name="theme-color" content="#FAF7F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="تحدي المعرفة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="سؤال وجواب">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div class="pitch-bg" aria-hidden="true"></div>
+<div class="bg-soft" aria-hidden="true"></div>
 
 <!-- شاشة البداية -->
 <section id="screen-home" class="screen active">
   <header class="home-head">
     <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 3.5h8v5.2a4 4 0 0 1-8 0V3.5Z"/>
-        <path d="M8 4.8H5.2A2.6 2.6 0 0 0 8 9.8"/>
-        <path d="M16 4.8h2.8A2.6 2.6 0 0 1 16 9.8"/>
-        <path d="M12 12.7v3.3"/>
-        <path d="M9.8 16h4.4l.8 4.5H9L9.8 16Z"/>
-        <path d="M8.2 20.5h7.6"/>
+      <svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 8.5h28a3.5 3.5 0 0 1 3.5 3.5v17a3.5 3.5 0 0 1-3.5 3.5H22l-8.5 7v-7H10A3.5 3.5 0 0 1 6.5 29V12A3.5 3.5 0 0 1 10 8.5Z"/>
+        <path d="M19.6 16.6a4.3 4.3 0 1 1 6.2 3.9c-1.2.6-1.9 1.5-1.9 2.7v.5"/>
+        <circle cx="24" cy="28.4" r="1.9" fill="currentColor" stroke="none"/>
       </svg>
     </div>
-    <h1>تحدي المعرفة</h1>
-    <p class="tagline">٥ أقسام · ١٢ سؤال · الأسئلة بتصعب مع كل إجابة صح</p>
+    <h1>سؤال وجواب</h1>
+    <p class="tagline">٥ أقسام · ٨ مستويات لكل قسم · ١٠ أسئلة في المستوى</p>
   </header>
 
   <h2 class="section-title">اختار القسم</h2>
@@ -41,8 +38,38 @@
     <button id="sound-toggle" class="ghost-btn" type="button" aria-pressed="true">
       <span id="sound-icon" class="ico" aria-hidden="true"></span> <span id="sound-label">الصوت شغال</span>
     </button>
-    <p class="tiny">٢٠ ثانية للسؤال · مساعدة واحدة كل جولة</p>
+    <p class="tiny">٧ إجابات صح من ١٠ تفتح المستوى اللي بعده</p>
   </div>
+</section>
+
+<!-- شاشة المستويات -->
+<section id="screen-levels" class="screen">
+  <header class="lv-head">
+    <button id="lv-back" class="icon-btn" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="lv-meta">
+      <h2 id="lv-cat-name">كورة</h2>
+      <span id="lv-cat-sub" class="lv-sub">٨ مستويات · ١٠ أسئلة لكل مستوى</span>
+    </div>
+  </header>
+
+  <div class="lv-sum">
+    <div class="lv-sum-top">
+      <span class="lv-sum-label"><span id="lv-sum-ico" class="ico" aria-hidden="true"></span> نجومك في القسم</span>
+      <b id="lv-sum-stars">٠ / ٢٤</b>
+    </div>
+    <div class="lv-bar"><div id="lv-bar-fill" class="lv-bar-fill"></div></div>
+    <p id="lv-sum-next" class="lv-sum-next">المستوى ١ · جاوب ٧ صح من ١٠ تفتح اللي بعده</p>
+  </div>
+
+  <div id="levels" class="levels"></div>
+
+  <div class="lv-actions">
+    <button id="btn-play-next" class="btn primary" type="button">العب المستوى ١</button>
+  </div>
+
+  <div class="lv-foot">نجومك في القسم بتتحفظ تلقائيًا على الجهاز</div>
 </section>
 
 <!-- شاشة اللعب -->
@@ -53,9 +80,9 @@
     </button>
     <div class="quiz-meta">
       <span id="quiz-cat" class="quiz-cat">كورة</span>
-      <span id="quiz-count" class="quiz-count">سؤال 1 من 12</span>
+      <span id="quiz-count" class="quiz-count">المستوى ١ · سؤال ١ من ١٠</span>
     </div>
-    <div class="score-chip" title="النقاط"><span id="quiz-score">0</span></div>
+    <div class="score-chip" title="النقاط"><b id="quiz-score">٠</b><span>نقطة</span></div>
   </header>
 
   <div class="bar-wrap">
@@ -68,11 +95,11 @@
         <circle class="ring-bg" cx="22" cy="22" r="19"></circle>
         <circle id="ring-fg" class="ring-fg" cx="22" cy="22" r="19"></circle>
       </svg>
-      <span id="timer-num">20</span>
+      <span id="timer-num">٢٠</span>
     </div>
     <div id="level-chip" class="level-chip">سهل</div>
     <button id="btn-help" class="help-btn" type="button">
-      <span class="ico" aria-hidden="true"></span> حذف إجابتين <b id="help-count">1</b>
+      <span class="ico" aria-hidden="true"></span> حذف إجابتين <b id="help-count">١</b>
     </button>
   </div>
 
@@ -84,36 +111,37 @@
   <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 
   <div class="quiz-foot">
-    <span id="quiz-foot-cat">تحدي المعرفة</span>
+    <span id="quiz-foot-cat">سؤال وجواب</span>
   </div>
 </section>
 
 <!-- شاشة النتيجة -->
 <section id="screen-result" class="screen">
   <div class="result-card">
-    <div id="result-emoji" class="result-emoji" aria-hidden="true"></div>
+    <div id="result-stars" class="result-stars" aria-hidden="true"></div>
     <h2 id="result-title" class="result-title">تمام!</h2>
     <p id="result-line" class="result-line"></p>
     <p id="result-sub" class="result-sub"></p>
 
     <div class="result-stats">
       <div class="stat">
-        <b id="result-score">0</b>
+        <b id="result-score">٠</b>
         <span>نقطة</span>
       </div>
       <div class="stat">
-        <b id="result-correct">0</b>
+        <b id="result-correct">٠</b>
         <span>إجابة صح</span>
       </div>
       <div class="stat">
-        <b id="result-best">0</b>
-        <span>أفضل نتيجة</span>
+        <b id="result-best">٠</b>
+        <span>أفضل نقطة</span>
       </div>
     </div>
 
-    <button id="btn-share" class="btn primary" type="button">شارك النتيجة على واتساب</button>
-    <button id="btn-again" class="btn" type="button">العب تاني نفس القسم</button>
-    <button id="btn-home" class="btn ghost" type="button">اختار قسم تاني</button>
+    <button id="btn-next" class="btn primary" type="button">المستوى التالي</button>
+    <button id="btn-again" class="btn" type="button">العب المستوى تاني</button>
+    <button id="btn-levels" class="btn" type="button">كل المستويات</button>
+    <button id="btn-share" class="btn ghost" type="button">شارك النتيجة على واتساب</button>
   </div>
 </section>
 
