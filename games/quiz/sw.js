@@ -1,5 +1,5 @@
 /* service worker — تشغيل أوفلاين */
-var CACHE = 'soal-wagawab-v4';
+var CACHE = 'soal-wagawab-v5';
 var ASSETS = [
   './',
   './index.html',
@@ -34,6 +34,21 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
+
+  // صفحة اللعبة: نجيبها من النت الأول عشان أي تحديث يظهر فورًا، ولو مفيش نت نرجع للكاش
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) { return hit || caches.match('./index.html'); });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req).then(function (hit) {
       if (hit) return hit;
