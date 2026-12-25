@@ -134,6 +134,12 @@ body{
   box-shadow:var(--shadow-sm);
 }
 .ghost-btn .ico{display:inline-flex}
+.install-btn{
+  background:var(--surface);border-color:rgba(15,110,125,.35);color:var(--ink);
+  font-weight:700;font-size:13px;padding:10px 16px;margin-bottom:2px;
+}
+.install-btn .ico{color:#0F6E7D}
+.install-btn:active{transform:scale(.985)}
 .tiny{color:var(--muted);font-size:11px;margin:10px 0 0;line-height:1.7}
 
 /* ===== شاشة المستويات ===== */
