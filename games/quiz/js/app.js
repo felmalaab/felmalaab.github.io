@@ -270,42 +270,38 @@
   }
 
   /* ---------- بناء مجموعة أسئلة المستوى ---------- */
+  /* نطاقات الصعوبة: ١ سهل · ٢ متوسط · ٣ صعب · ٤ خبير */
+  var BAND_OF_LEVEL = [1, 1, 2, 2, 3, 3, 4, 4];
+  var lastSet = {};
+
+  function bandOf(q) {
+    if (q.lv) return q.lv <= 1 ? 1 : (q.lv === 2 ? 2 : (q.lv === 3 ? 3 : 4));
+    var d = q.d || 0;
+    return d === 0 ? 1 : (d === 1 ? 2 : 3);
+  }
+
   function buildSet(cat, lvl) {
-    var mix = CFG[lvl - 1].mix;
-    var pools = { 0: [], 1: [], 2: [] };
-    cat.qs.forEach(function (q) { pools[q.d || 0].push(q); });
-    pools[0] = shuffle(pools[0].slice());
-    pools[1] = shuffle(pools[1].slice());
-    pools[2] = shuffle(pools[2].slice());
+    var band = BAND_OF_LEVEL[lvl - 1];
+    var prev = lastSet[cat.id] || [];
+    var pool = cat.qs.filter(function (q) { return bandOf(q) === band; });
+    var out = [], used = {};
 
-    var used = {}, out = [];
-    function take(d, n) {
-      var pool = pools[d];
-      while (n > 0 && pool.length) {
-        var q = pool.shift();
+    function pull(list) {
+      for (var i = 0; i < list.length && out.length < PER_LEVEL; i++) {
+        var q = list[i];
         if (used[q.q]) continue;
-        used[q.q] = 1; out.push(q); n--;
+        used[q.q] = 1; out.push(q);
       }
-      return n;
     }
 
-    var shortfall = 0;
-    shortfall += take(0, mix[0]);
-    shortfall += take(1, mix[1]);
-    shortfall += take(2, mix[2]);
+    // ١) البول النضيف: أسئلة نفس النطاق اللي مجاتش في المستوى اللي قبله
+    pull(shuffle(pool.filter(function (q) { return prev.indexOf(q.q) < 0; })));
+    // ٢) لو مش كفاية، نكمل من نفس النطاق كله
+    if (out.length < PER_LEVEL) pull(shuffle(pool));
+    // ٣) آخر حل، نكمل من باقي أسئلة القسم
+    if (out.length < PER_LEVEL) pull(shuffle(cat.qs));
 
-    // لو صعوبة معينة مب فيها أسئلة كفاية، نكمّل من الأقرب ليها
-    var order = [1, 0, 2];
-    for (var i = 0; i < order.length && shortfall > 0; i++) {
-      shortfall = take(order[i], shortfall);
-    }
-    // آخر حل: نكرر أسئلة من نفس المستوى
-    if (shortfall > 0 && out.length) {
-      var extra = shuffle(out.slice());
-      var j = 0;
-      while (shortfall > 0) { out.push(extra[j % extra.length]); j++; shortfall--; }
-    }
-
+    lastSet[cat.id] = out.map(function (q) { return q.q; });
     return shuffle(out).slice(0, PER_LEVEL);
   }
 
