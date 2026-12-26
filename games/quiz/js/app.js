@@ -64,6 +64,8 @@
     score: 0,
     correct: 0,
     helpLeft: 1,
+    skipLeft: 1,
+    awaitingAd: false,
     timeLeft: 20,
     timeMax: 20,
     locked: true,
@@ -315,6 +317,8 @@
     state.score = 0;
     state.correct = 0;
     state.helpLeft = 1;
+    state.skipLeft = 1;
+    state.awaitingAd = false;
     state.timeMax = CFG[lvl - 1].time;
     state.locked = true;
 
@@ -323,6 +327,7 @@
     $('quiz-score').textContent = ar(0);
     $('help-count').textContent = ar(1);
     $('btn-help').disabled = false;
+    if ($('btn-skip')) { $('btn-skip').disabled = false; $('skip-count').textContent = ar(1); }
     $('feedback').textContent = '';
     $('feedback').className = 'feedback';
     $('progress').style.width = '0%';
@@ -454,6 +459,45 @@
     vibrate(20);
   }
 
+  /* ---------- تخطي سؤال مقابل إعلان مكافأة (داخل تطبيق أندرويد فقط) ---------- */
+  function hasAds() {
+    return !!(window.AndroidAds && window.AndroidAds.showRewarded);
+  }
+
+  function useSkip() {
+    if (!hasAds() || state.skipLeft <= 0 || state.locked || state.awaitingAd) return;
+    state.awaitingAd = true;
+    sfxClick();
+    try { window.AndroidAds.showRewarded(); } catch (e) { state.awaitingAd = false; }
+  }
+
+  window.quizSkipReward = function () {
+    if (!state.awaitingAd) return;
+    state.awaitingAd = false;
+    if (state.skipLeft <= 0 || state.locked) return;
+    state.skipLeft -= 1;
+    if ($('skip-count')) $('skip-count').textContent = ar(state.skipLeft);
+    if ($('btn-skip')) $('btn-skip').disabled = state.skipLeft <= 0;
+    clearInterval(state.timerId);
+    state.locked = true;
+    state.idx += 1;
+    var fb = $('feedback');
+    fb.textContent = 'اتخطى السؤال ➡';
+    fb.className = 'feedback ok';
+    vibrate(20);
+    setTimeout(function () {
+      if (state.idx >= PER_LEVEL) finish();
+      else nextQuestion();
+    }, 650);
+  };
+
+  window.quizSkipFailed = function () {
+    state.awaitingAd = false;
+    var fb = $('feedback');
+    fb.textContent = 'لازم تشوف الإعلان كامل عشان تاخد التخطي';
+    fb.className = 'feedback no';
+  };
+
   /* ---------- النتيجة ---------- */
   function finish() {
     clearInterval(state.timerId);
@@ -516,6 +560,12 @@
   $('btn-help').innerHTML = '<span class="ico" aria-hidden="true">' + ico(ICONS.scissors, 15) + '</span> حذف إجابتين <b id="help-count">' + ar(1) + '</b>';
   $('btn-help').addEventListener('click', useHelp);
 
+  if (hasAds() && $('btn-skip') && $('skip-row')) {
+    $('btn-skip').innerHTML = 'تخطي سؤال <b id="skip-count">' + ar(1) + '</b>';
+    $('btn-skip').addEventListener('click', useSkip);
+    $('skip-row').hidden = false;
+  }
+
   $('btn-quit').addEventListener('click', function () {
     clearInterval(state.timerId);
     state.locked = true;
@@ -566,11 +616,39 @@
     });
   }
 
-  /* تثبيت التطبيق (PWA) */
+  /* زر الرجوع في الهاتف: يتنقّل جوه اللعبة بدل ما يقفل التطبيق */
+  window.quizBack = function () {
+    var active = document.querySelector('.screen.active');
+    var id = active ? active.id : 'screen-home';
+    if (id === 'screen-quiz') {
+      clearInterval(state.timerId);
+      state.locked = true;
+      state.awaitingAd = false;
+      renderLevels();
+      show('screen-levels');
+      return true;
+    }
+    if (id === 'screen-result') {
+      renderLevels();
+      show('screen-levels');
+      return true;
+    }
+    if (id === 'screen-levels') {
+      renderCats();
+      show('screen-home');
+      return true;
+    }
+    return false;
+  };
+
+  /* تثبيت التطبيق (PWA) — في نسخة الويب بس، مش جوه الأبلكيشن */
   var installEvt = null;
   var installBtn = document.getElementById('install-btn');
+  var insideApp = !!(window.AndroidAds && window.AndroidAds.showRewarded);
+  if (insideApp && installBtn) { installBtn.hidden = true; installBtn.style.display = 'none'; }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
+    if (insideApp) return;
     installEvt = e;
     if (installBtn) installBtn.hidden = false;
   });

@@ -246,6 +246,19 @@ body{
 }
 .help-btn[disabled]{opacity:.45;cursor:default}
 
+.skip-row{margin-top:12px;display:flex;justify-content:center}
+.skip-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface);color:var(--ink);
+  border:1px dashed rgba(138,98,9,.45);border-radius:999px;
+  padding:8px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+}
+.skip-btn b{
+  background:var(--gold);color:#fff;border-radius:999px;
+  width:17px;height:17px;display:grid;place-items:center;font-size:11px;
+}
+.skip-btn[disabled]{opacity:.45;cursor:default}
+
 .q-card{
   background:var(--surface);
   border:1px solid var(--line);border-radius:var(--radius);
