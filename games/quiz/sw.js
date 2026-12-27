@@ -1,5 +1,5 @@
 /* service worker — تشغيل أوفلاين */
-var CACHE = 'soal-wagawab-v11';
+var CACHE = 'soal-wagawab-v12';
 var ASSETS = [
   './',
   './index.html',
